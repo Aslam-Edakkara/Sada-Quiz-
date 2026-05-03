@@ -1,0 +1,87 @@
+# 🔥 FIREBASE SETUP FOR MULTIPLAYER QUIZ
+
+## STEP 1: Create Firebase Project (5 minutes)
+
+1. Go to: https://console.firebase.google.com/
+2. Click "Add Project" or "Create a project"
+3. Enter project name: `sada-quiz-multiplayer`
+4. Click "Continue"
+5. Disable Google Analytics (not needed)
+6. Click "Create Project"
+7. Wait for project to be created
+
+## STEP 2: Enable Realtime Database (2 minutes)
+
+1. In Firebase console, click "Realtime Database" in left sidebar
+2. Click "Create Database"
+3. Select location: `us-central1` (or closest to you)
+4. Choose **Start in TEST MODE** (for now)
+5. Click "Enable"
+
+## STEP 3: Get Firebase Config (2 minutes)
+
+1. Click the gear icon ⚙️ next to "Project Overview"
+2. Click "Project settings"
+3. Scroll down to "Your apps"
+4. Click the web icon `</>` (Web app)
+5. Register app name: "SADA Quiz"
+6. Copy the `firebaseConfig` object
+7. It looks like this:
+```javascript
+const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "sada-quiz.firebaseapp.com",
+  databaseURL: "https://sada-quiz-default-rtdb.firebaseio.com",
+  projectId: "sada-quiz",
+  storageBucket: "sada-quiz.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abc123"
+};
+```
+
+## STEP 4: Update Firebase Config in Code (1 minute)
+
+1. Open: `src/lib/firebase.ts`
+2. Replace the `firebaseConfig` object with YOUR config from Step 3
+3. Save the file
+
+## STEP 5: Test It!
+
+1. Restart dev server: `npm run dev`
+2. Open http://localhost:8080
+3. Click "MULTIPLAYER (4 PLAYERS)"
+4. It should work across devices on same WiFi!
+
+## STEP 6: Deploy to Netlify
+
+1. Push code to GitHub
+2. Connect to Netlify
+3. Build command: `npm run build`
+4. Publish directory: `build/client`
+5. Deploy!
+
+## IMPORTANT SECURITY RULES (Before Going Live)
+
+In Firebase Console > Realtime Database > Rules:
+
+```json
+{
+  "rules": {
+    "rooms": {
+      ".read": true,
+      ".write": true,
+      "$roomId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
+```
+
+For production, add validation rules later.
+
+---
+
+✅ Once Firebase is set up, your multiplayer quiz will work across 4 different devices!
+📱 Players can join from phones, tablets, or other computers on same WiFi network.
